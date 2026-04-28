@@ -20,7 +20,7 @@ export interface TaskFormProps{
 }
 
 export interface TaskListProps{
-    task: Task[];
+    tasks: Task[];
     onEdit:(task:Task) => void;
     onDelete:(taskId:string) => void;
 }

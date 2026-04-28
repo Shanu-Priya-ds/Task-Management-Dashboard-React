@@ -1,8 +1,10 @@
+import type { TaskListProps } from "../../types";
 import TaskItem from "./TaskItem";
 
-function TaskList(){
+function TaskList({tasks,onEdit,onDelete}:TaskListProps){
     return(<>
-        <TaskItem></TaskItem>
+          {tasks.map((task) => <TaskItem task={task} key={task.id} 
+          onEdit={onEdit} onDelete={onDelete} />)}
     </>);
 }
 
