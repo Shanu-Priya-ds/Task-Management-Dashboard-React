@@ -22,7 +22,7 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
     function handleAddOrUpdate() {
         addorUpdateTask(newOrUpdatedTask)// pass new data
     }
-    return (<div className="border py-5 m-5 px-20">
+    return (<div className="border py-5 m-5 px-20 rounded-xl">
         <h2 className="p-5">{title}</h2>
         <form className="flex flex-col gap-3 ">
             <input className="bg-gray-800 rounded-sm" type="text" placeholder="Task Name">{ }</input>

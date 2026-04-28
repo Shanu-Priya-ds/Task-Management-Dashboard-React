@@ -1,4 +1,4 @@
-import type { Task } from "../../types";
+import type { SearchProps, Task } from "../../types";
 import TaskFilter from "../TaskFilter/TaskFilter";
 import TaskForm from "../TaskForm/TaskForm";
 import TaskList from "../TaskList/TaskList";
@@ -33,25 +33,41 @@ function Dashboard() {
         dueDate: "4/27/2026"
     }];
 
-    let taskTobeEdited:Task;
-    const handleEditTask = (task:Task)=>{
+    let taskTobeEdited: Task | undefined = undefined;
+    const handleEditTask = (task: Task) => {
         taskTobeEdited = task;
     }
 
-    const handleDeleteTask =()=>{
-        
+    const handleDeleteTask = () => {
+
     }
 
-    const handleFormSubmit=(task:Task)=>{
+    const handleFormSubmit = (task: Task) => {
         //check if task is already present for edit form
     }
 
-    return (<>
-        <TaskStatistics></TaskStatistics>
-        <TaskForm task={taskTobeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
-        <TaskFilter></TaskFilter>
+    const handleFilter = (filter: SearchProps) => {
+
+    }
+
+    //TODO: calculate the values
+    let totalTasks = 0;
+    let completedTasks = 0;
+    let pendingTasks = 0;
+    let highPriorityTasks = 0;
+    let mediumPriorityTask = 0;
+    let lowPriorityTask = 0;
+
+    return (<section>
+        <h1>Task Management Dashboard</h1>
+        <TaskFilter onFilterChange={handleFilter}></TaskFilter>
+        <TaskStatistics total={totalTasks} completed={completedTasks}
+            Pending={pendingTasks} high={highPriorityTasks}
+            medium={mediumPriorityTask} low={lowPriorityTask}></TaskStatistics>
         <TaskList tasks={initialTaskList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
-    </>);
+        <TaskForm task={taskTobeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
+    </section>);
 }
+
 
 export default Dashboard;

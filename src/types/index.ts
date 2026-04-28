@@ -36,7 +36,8 @@ export interface TaskStatisticsProps{
     completed: number;
     Pending :number;
     high:number
-    mediumlow:number;
+    medium:number;
+    low:number;
 }
 
 export type SearchProps = {

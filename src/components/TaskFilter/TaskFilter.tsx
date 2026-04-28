@@ -1,5 +1,29 @@
-function TaskFilter(){
-    return(<></>);
+import type { TaskFilterProps } from "../../types";
+
+function TaskFilter({onFilterChange}:TaskFilterProps){
+       return <div className="flex m-5 rounded">
+        <div className="flex flex-col gap-1 items-start p-2">
+            <label className="text-xs">Status</label>
+            <select name="status" className="bg-gray-800 rounded-sm p-1 text-xs" >
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+
+            </select>
+        </div>
+        <div className="flex flex-col gap-1 items-start p-2">
+            <label className="text-xs">Priority</label>
+            <select name="priority" className="bg-gray-800 rounded-sm p-1 text-sm">
+                <option value="all">All Priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+
+            </select>
+        </div>
+
+    </div>
 }
 
 export default TaskFilter;
