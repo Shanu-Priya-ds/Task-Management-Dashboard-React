@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { SearchProps, Task } from "../../types";
 import TaskFilter from "../TaskFilter/TaskFilter";
 import TaskForm from "../TaskForm/TaskForm";
@@ -33,6 +34,8 @@ function Dashboard() {
         dueDate: "4/27/2026"
     }];
 
+    const[taskList, setTaskList] = useState(initialTaskList);
+
     let taskTobeEdited: Task | undefined = undefined;
     const handleEditTask = (task: Task) => {
         taskTobeEdited = task;
@@ -44,6 +47,8 @@ function Dashboard() {
 
     const handleFormSubmit = (task: Task) => {
         //check if task is already present for edit form
+      //  initialTaskList.push(task);
+        setTaskList(prevTaskList => [...prevTaskList, task]);
     }
 
     const handleFilter = (filter: SearchProps) => {
@@ -64,7 +69,7 @@ function Dashboard() {
         <TaskStatistics total={totalTasks} completed={completedTasks}
             Pending={pendingTasks} high={highPriorityTasks}
             medium={mediumPriorityTask} low={lowPriorityTask}></TaskStatistics>
-        <TaskList tasks={initialTaskList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
+        <TaskList tasks={taskList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
         <TaskForm task={taskTobeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
     </section>);
 }
