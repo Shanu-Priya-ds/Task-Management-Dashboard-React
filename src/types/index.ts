@@ -15,7 +15,7 @@ export interface TaskFilterProps{
 }
 
 export interface TaskFormProps{
-    newTask: Task;
+    addorUpdateTask: (task:Task)=>void;
     task?:Task;//needed for edit, if no task, it's an add task
 }
 

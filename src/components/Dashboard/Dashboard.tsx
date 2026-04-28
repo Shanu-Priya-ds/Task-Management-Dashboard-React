@@ -33,17 +33,22 @@ function Dashboard() {
         dueDate: "4/27/2026"
     }];
 
-    const handleEditTask = ()=>{
-
+    let taskTobeEdited:Task;
+    const handleEditTask = (task:Task)=>{
+        taskTobeEdited = task;
     }
 
     const handleDeleteTask =()=>{
         
     }
 
+    const handleFormSubmit=(task:Task)=>{
+        //check if task is already present for edit form
+    }
+
     return (<>
         <TaskStatistics></TaskStatistics>
-        <TaskForm></TaskForm>
+        <TaskForm task={taskTobeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
         <TaskFilter></TaskFilter>
         <TaskList tasks={initialTaskList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
     </>);
