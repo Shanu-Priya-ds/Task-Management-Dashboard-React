@@ -5,72 +5,78 @@ import TaskForm from "../TaskForm/TaskForm";
 import TaskList from "../TaskList/TaskList";
 import TaskStatistics from "../TaskStatistics/TaskStatistics";
 
-function Dashboard() {
+import { getTasksByStatus, getTaksByPriority, getFilteredTask, removeTaskFromList, updateTaskList } from "../../utils/taskUtils"
 
-    const initialTaskList: Task[] = [{
+const initialTaskList: Task[] = [
+    {
         id: "1",
         title: "KBA",
         description: "Knowledge based assessment on basic react",
         status: "pending",
-        priority: 'medium',
+        priority: "medium",
         dueDate: "5/29/2026"
     },
-
     {
         id: "2",
         title: "Task 2",
         description: "Learn React and complete the assignments",
         status: "pending",
-        priority: 'low',
+        priority: "low",
         dueDate: "6/05/2026"
     },
-
     {
         id: "3",
         title: "SBA",
         description: "Create Task Management App",
         status: "pending",
-        priority: 'high',
+        priority: "high",
         dueDate: "4/27/2026"
-    }];
+    }
+];
+
+function Dashboard() {
+
 
     const [taskList, setTaskList] = useState(initialTaskList);
+    const [filters, setFilters] = useState<SearchProps>({});
+
     const [taskToBeEdited, setTaskToBeEdited] = useState<Task | undefined>(undefined);
 
+
+    const filteredList = getFilteredTask(taskList, filters);
     //let taskTobeEdited: Task | undefined = undefined;
     const handleEditTask = (task: Task) => {
         console.log("Dashboard component: Edit Task ", task.title);
-        //taskTobeEdited = task;
         setTaskToBeEdited(task);
     }
 
     const handleDeleteTask = (taskIdToBeDeleted:string) => {
         console.log("Dashboard handles delete task :", taskIdToBeDeleted);
-        let filteredList = taskList.filter(taskItem=> taskItem.id !== taskIdToBeDeleted);
-        setTaskList(filteredList);
+        let updatedList = removeTaskFromList(taskList, taskIdToBeDeleted);
+        setTaskList(updatedList);
     }
 
     const handleFormSubmit = (task: Task) => {
         const isEdit = taskList.some(t => t.id === task.id);
         if (isEdit) {
-            setTaskList(prevTaskList => prevTaskList.map(t => t.id === task.id ? task : t));
+            setTaskList(prevTaskList => updateTaskList(prevTaskList,task));
         } else {
             setTaskList(prevTaskList => [...prevTaskList, task]);
         }
-        setTaskToBeEdited(undefined);
+        setTaskToBeEdited(undefined);//clear the state
     }
 
     const handleFilter = (filter: SearchProps) => {
-
+        setFilters(filter);
     }
 
-    //TODO: calculate the values
-    let totalTasks = 0;
-    let completedTasks = 0;
-    let pendingTasks = 0;
-    let highPriorityTasks = 0;
-    let mediumPriorityTask = 0;
-    let lowPriorityTask = 0;
+    //calculate the Task stats
+    let totalTasks = filteredList.length;
+    let completedTasks = getTasksByStatus(filteredList,"completed").length;
+    let pendingTasks = getTasksByStatus(filteredList,"pending").length;
+    let highPriorityTasks = getTaksByPriority(filteredList,"high").length;
+    let mediumPriorityTask =  getTaksByPriority(filteredList,"medium").length;
+    let lowPriorityTask =  getTaksByPriority(filteredList,"low").length;
 
     return (<section>
         <h1>Task Management Dashboard</h1>
@@ -78,7 +84,7 @@ function Dashboard() {
         <TaskStatistics total={totalTasks} completed={completedTasks}
             Pending={pendingTasks} high={highPriorityTasks}
             medium={mediumPriorityTask} low={lowPriorityTask}></TaskStatistics>
-        <TaskList tasks={taskList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
+        <TaskList tasks={filteredList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
         <TaskForm task={taskToBeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
     </section>);
 }

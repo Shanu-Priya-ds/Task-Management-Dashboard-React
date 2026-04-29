@@ -7,11 +7,11 @@ function TaskItem({ task, onEdit, onDelete }: TaskItemProps) {
         onDelete(task.id);
     }
 
-
     const handleEdit = () => {
         console.log(task.id);
         onEdit(task);
     }
+    
     let priorityClassName = ""
     if (task.priority === "low")
         priorityClassName = "text-green-500";
@@ -27,7 +27,8 @@ function TaskItem({ task, onEdit, onDelete }: TaskItemProps) {
             <p className="flex gap-5 text-xs ">
                 <span className={priorityClassName}>Priority: {task.priority}</span>
                 <span>Due: {task.dueDate}</span>
-            </p>
+                <span>Status: {task.status}</span>
+             </p>
         </div>
         <div className="flex gap-5 items- self-start">
             <button onClick={handleEdit}>Edit</button>
