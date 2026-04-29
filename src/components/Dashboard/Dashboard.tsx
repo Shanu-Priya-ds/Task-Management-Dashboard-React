@@ -34,21 +34,30 @@ function Dashboard() {
         dueDate: "4/27/2026"
     }];
 
-    const[taskList, setTaskList] = useState(initialTaskList);
+    const [taskList, setTaskList] = useState(initialTaskList);
+    const [taskToBeEdited, setTaskToBeEdited] = useState<Task | undefined>(undefined);
 
-    let taskTobeEdited: Task | undefined = undefined;
+    //let taskTobeEdited: Task | undefined = undefined;
     const handleEditTask = (task: Task) => {
-        taskTobeEdited = task;
+        console.log("Dashboard component: Edit Task ", task.title);
+        //taskTobeEdited = task;
+        setTaskToBeEdited(task);
     }
 
-    const handleDeleteTask = () => {
-
+    const handleDeleteTask = (taskIdToBeDeleted:string) => {
+        console.log("Dashboard handles delete task :", taskIdToBeDeleted);
+        let filteredList = taskList.filter(taskItem=> taskItem.id !== taskIdToBeDeleted);
+        setTaskList(filteredList);
     }
 
     const handleFormSubmit = (task: Task) => {
-        //check if task is already present for edit form
-      //  initialTaskList.push(task);
-        setTaskList(prevTaskList => [...prevTaskList, task]);
+        const isEdit = taskList.some(t => t.id === task.id);
+        if (isEdit) {
+            setTaskList(prevTaskList => prevTaskList.map(t => t.id === task.id ? task : t));
+        } else {
+            setTaskList(prevTaskList => [...prevTaskList, task]);
+        }
+        setTaskToBeEdited(undefined);
     }
 
     const handleFilter = (filter: SearchProps) => {
@@ -70,7 +79,7 @@ function Dashboard() {
             Pending={pendingTasks} high={highPriorityTasks}
             medium={mediumPriorityTask} low={lowPriorityTask}></TaskStatistics>
         <TaskList tasks={taskList} onEdit={handleEditTask} onDelete={handleDeleteTask}></TaskList>
-        <TaskForm task={taskTobeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
+        <TaskForm task={taskToBeEdited} addorUpdateTask={handleFormSubmit}></TaskForm>
     </section>);
 }
 
