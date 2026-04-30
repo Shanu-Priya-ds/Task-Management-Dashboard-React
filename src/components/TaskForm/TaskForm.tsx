@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { Task, TaskFormProps, TaskPriority, TaskStatus } from "../../types";
+import { isDueDateValid } from "../../utils/taskUtils";
 
 interface TaskFormData {
     id: string;
@@ -14,7 +15,7 @@ const defaultTaskObj = {
     id: "",
     title: "",
     description: "",
-    status: "in-progress",
+    status: "pending",
     priority: "low",
     dueDate: ""
 }
@@ -23,6 +24,7 @@ const defaultTaskObj = {
 function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
 
     const [formData, setFormData] = useState<TaskFormData>(defaultTaskObj);
+    const [dueDateError, setDueDateError] = useState("");
     const titleRef = useRef<HTMLInputElement>(null); //get title DOM reference, to keep the focus on title for edit task
 
     useEffect(() => {
@@ -45,6 +47,11 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault(); //to prevent the default behaviour of page refresh on form submit
 
+        if (!isDueDateValid(formData.dueDate, task?.dueDate)) {
+            setDueDateError("Due date cannot be in the past.");
+            return;
+        }
+        setDueDateError("");
         const newOrUpdatedTask: Task = {
             id: task?.id ?? crypto.randomUUID(),
             title: formData.title as string,
@@ -53,11 +60,13 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
             priority: formData.priority as TaskPriority,
             dueDate: formData.dueDate as string,
         }
-        console.log(formData);
+        console.log(`Form Data: ${JSON.stringify(formData)}`);
 
-        addorUpdateTask(newOrUpdatedTask)// callback the parent function to add the task to the list
-        if (!task) { //refresh the form fields after add
-            setFormData(defaultTaskObj);
+        if (addorUpdateTask(newOrUpdatedTask)) {// callback the parent function to add the task to the list
+             setFormData(defaultTaskObj);//refresh the form fields after add
+            console.log("Add/update Task sucsess."); //dont refresh the form
+        } else {//if (!task) { 
+            console.log("Add/update Task failed.");
         }
 
     }
@@ -74,9 +83,10 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
     return (<div className="border py-5 m-5 px-20 rounded-xl">
         <h2 className="p-5">{heading}</h2>
         <form className="flex flex-col gap-3 " onSubmit={handleSubmit}>
-            <input name="title" ref={titleRef} value={formData.title} onChange={handleUpdateFormData} className="bg-gray-800 rounded-sm" type="text" placeholder="Task Name">{ }</input>
+            <input required={true} name="title" ref={titleRef} value={formData.title} onChange={handleUpdateFormData} className="bg-gray-800 rounded-sm" type="text" placeholder="Task Name">{ }</input>
             <textarea name="description" onChange={handleUpdateFormData} value={formData.description} placeholder="Description" rows={6} className="bg-gray-800 rounded-sm ">{ }</textarea>
             <input type="datetime-local" name="dueDate" value={formData.dueDate} onChange={handleUpdateFormData} className="bg-gray-800 rounded-sm "></input>
+            {dueDateError && <span className="text-red-400 text-xs">{dueDateError}</span>}
             <div className="flex flex-col gap-1 items-start p-2">
                 <div className="flex gap-10">
                     <div className="flex gap-2">
