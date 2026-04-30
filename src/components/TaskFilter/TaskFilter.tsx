@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import type { SearchProps, TaskFilterProps } from "../../types";
 //import { useState } from react;
 
@@ -14,6 +14,14 @@ function TaskFilter({onFilterChange}:TaskFilterProps){
             let existingFilterProps = {...filterProps};
             const newValue = value==="all" ? undefined: value;
             existingFilterProps[name as keyof SearchProps] = newValue as never;
+            setFilterProps(existingFilterProps);
+            onFilterChange(existingFilterProps);
+        }
+
+        const handlSearchTask=(e:React.KeyboardEvent<HTMLInputElement>)=>{
+            const searchText = (e.target as HTMLInputElement).value;
+            console.log(`Search Text: ${searchText}`);
+            let existingFilterProps = {...filterProps, search:searchText};
             setFilterProps(existingFilterProps);
             onFilterChange(existingFilterProps);
         }
@@ -39,6 +47,8 @@ function TaskFilter({onFilterChange}:TaskFilterProps){
 
             </select>
         </div>
+        <input className="bg-gray-800 rounded-sm p-1 text-sm self-end ml-auto" type="text"
+         placeholder="Search for Task name" name="search" onKeyUp={handlSearchTask}></input>
 
     </div>
 }

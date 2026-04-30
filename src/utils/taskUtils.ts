@@ -11,7 +11,9 @@ export  function getTaksByPriority(taskList:Task[], priority:string):Task[]{
 }
 
 export function getFilteredTask(taskList: Task[], filterOptions:SearchProps): Task[] {
-   return taskList.filter((task)=> (filterOptions.status ? task.status === filterOptions.status : true) && (filterOptions.priority ? task.priority === filterOptions.priority : true));
+   return taskList.filter((task)=> (filterOptions.status ? task.status === filterOptions.status : true) && 
+   (filterOptions.priority ? task.priority === filterOptions.priority : true) &&
+    (filterOptions.search? task.title.toLowerCase().includes(filterOptions.search.toLowerCase()) : true));
 }
 
 export function removeTaskFromList(taskList:Task[], taskIdToBeDeleted:string){

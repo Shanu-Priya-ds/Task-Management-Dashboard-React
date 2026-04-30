@@ -67,6 +67,7 @@ function Dashboard() {
     }
 
     const handleFilter = (filter: SearchProps) => {
+        console.log(`Inside Dashboard Component: Filters: ${JSON.stringify(filter)}`)
         setFilters(filter);
     }
 
