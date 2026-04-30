@@ -25,6 +25,7 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
 
     const [formData, setFormData] = useState<TaskFormData>(defaultTaskObj);
     const [dueDateError, setDueDateError] = useState("");
+    const [titleError, setTitleError] = useState("");
     const titleRef = useRef<HTMLInputElement>(null); //get title DOM reference, to keep the focus on title for edit task
 
     useEffect(() => {
@@ -62,11 +63,11 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
         }
         console.log(`Form Data: ${JSON.stringify(formData)}`);
 
-        if (addorUpdateTask(newOrUpdatedTask)) {// callback the parent function to add the task to the list
-             setFormData(defaultTaskObj);//refresh the form fields after add
-            console.log("Add/update Task sucsess."); //dont refresh the form
-        } else {//if (!task) { 
-            console.log("Add/update Task failed.");
+        if (addorUpdateTask(newOrUpdatedTask)) {
+            setFormData(defaultTaskObj);
+            setTitleError("");
+        } else {
+            setTitleError(`A task with title '${newOrUpdatedTask.title}' already exists.`);
         }
 
     }
@@ -83,7 +84,8 @@ function TaskForm({ task: task, addorUpdateTask }: TaskFormProps) {
     return (<div className="border py-5 m-5 px-20 rounded-xl">
         <h2 className="p-5">{heading}</h2>
         <form className="flex flex-col gap-3 " onSubmit={handleSubmit}>
-            <input required={true} name="title" ref={titleRef} value={formData.title} onChange={handleUpdateFormData} className="bg-gray-800 rounded-sm" type="text" placeholder="Task Name">{ }</input>
+            <input required={true} name="title" ref={titleRef} value={formData.title} onChange={handleUpdateFormData} className="bg-gray-800 rounded-sm" type="text" placeholder="Task Name" />
+            {titleError && <span className="text-red-400 text-xs">{titleError}</span>}
             <textarea name="description" onChange={handleUpdateFormData} value={formData.description} placeholder="Description" rows={6} className="bg-gray-800 rounded-sm ">{ }</textarea>
             <input type="datetime-local" name="dueDate" value={formData.dueDate} onChange={handleUpdateFormData} className="bg-gray-800 rounded-sm "></input>
             {dueDateError && <span className="text-red-400 text-xs">{dueDateError}</span>}

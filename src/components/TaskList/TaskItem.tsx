@@ -1,18 +1,25 @@
 import type { TaskItemProps } from "../../types";
 import { getFormattedDate } from "../../utils/taskUtils";
 
+/**
+ * Displays a single task card with title, description, priority, due date, and status.
+ *
+ * Props:
+ * - task: Task — the task data to display
+ * - onEdit: (task: Task) => void — called when Edit is clicked
+ * - onDelete: (taskId: string) => void — called when Delete is clicked
+ */
 function TaskItem({ task, onEdit, onDelete }: TaskItemProps) {
 
     const handleDelete = () => {
-        console.log(task.id);
         onDelete(task.id);
     }
 
     const handleEdit = () => {
-        console.log(task.id);
         onEdit(task);
     }
 
+    // Priority colour coding: red = high, orange = medium, green = low
     let priorityClassName = ""
     if (task.priority === "low")
         priorityClassName = "text-green-500";

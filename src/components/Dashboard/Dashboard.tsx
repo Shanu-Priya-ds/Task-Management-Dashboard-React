@@ -7,6 +7,7 @@ import TaskStatistics from "../TaskStatistics/TaskStatistics";
 
 import { getTasksByStatus, getTaksByPriority, getFilteredTask, removeTaskFromList, updateTaskList, isTaskExist } from "../../utils/taskUtils"
 
+/** Seed data loaded on first render. */
 const initialTaskList: Task[] = [
     {
         id: "1",
@@ -34,50 +35,56 @@ const initialTaskList: Task[] = [
     }
 ];
 
+/**
+ * Root layout component. Owns task list state and filter state.
+ * Derives the filtered view and passes it down to TaskList and TaskStatistics.
+ *
+ * Props: none — this is the top-level page component.
+ */
 function Dashboard() {
-
 
     const [taskList, setTaskList] = useState(initialTaskList);
     const [filters, setFilters] = useState<SearchProps>({});
     const [taskToBeEdited, setTaskToBeEdited] = useState<Task | undefined>(undefined);
 
+    // Derived — recomputes on every render when taskList or filters change.
     const filteredList = getFilteredTask(taskList, filters);
-    
+
+    /** Sets the task to be edited, which pre-fills the TaskForm. */
     const handleEditTask = (task: Task) => {
-        console.log("Dashboard component: Edit Task ", task.title);
         setTaskToBeEdited(task);
     }
 
+    /** Removes a task from the list by id. */
     const handleDeleteTask = (taskIdToBeDeleted: string) => {
-        console.log("Dashboard handles delete task :", taskIdToBeDeleted);
         let updatedList = removeTaskFromList(taskList, taskIdToBeDeleted);
         setTaskList(updatedList);
     }
 
-    const handleFormSubmit = (task: Task) => {
-        console.log("Inside Dashboard:FormSubmit");
-        const isEdit = taskList.some(t => t.id === task.id);
+    /**
+     * Adds a new task or updates an existing one.
+     * Returns false if a duplicate title is detected.
+     */
+    const handleFormSubmit = (task: Task): boolean => {
         if (isTaskExist(taskList, task)) {
-            console.log(`Task with title '${task.title}' already exist`);
-            alert(`Task with title '${task.title}' already exist`);
             return false;
-        } else {
-            if (isEdit) {
-                setTaskList(prevTaskList => updateTaskList(prevTaskList, task));
-            } else {
-                setTaskList(prevTaskList => [...prevTaskList, task]);
-            }
-            setTaskToBeEdited(undefined);//clear the state
-            return true;
         }
+        const isEdit = taskList.some(t => t.id === task.id);
+        if (isEdit) {
+            setTaskList(prevTaskList => updateTaskList(prevTaskList, task));
+        } else {
+            setTaskList(prevTaskList => [...prevTaskList, task]);
+        }
+        setTaskToBeEdited(undefined);
+        return true;
     }
 
+    /** Stores the latest filter values to trigger a re-render and recompute filteredList. */
     const handleFilter = (filter: SearchProps) => {
-        console.log(`Inside Dashboard Component: Filters: ${JSON.stringify(filter)}`)
         setFilters(filter);
     }
 
-    //calculate the Task stats
+    // Statistics are derived from filteredList so they reflect the active filter.
     let totalTasks = filteredList.length;
     let completedTasks = getTasksByStatus(filteredList, "completed").length;
     let pendingTasks = getTasksByStatus(filteredList, "pending").length;

@@ -1,6 +1,17 @@
 import type { TaskStatisticsProps } from "../../types";
 
-function TaskStatistics({total, completed, Pending, high, medium, low}:TaskStatisticsProps){
+/**
+ * Displays task count statistics derived from the currently filtered list.
+ *
+ * Props:
+ * - total: number — total tasks in the filtered view
+ * - completed: number — tasks with status "completed"
+ * - Pending: number — tasks with status "pending"
+ * - high: number — tasks with priority "high"
+ * - medium: number — tasks with priority "medium"
+ * - low: number — tasks with priority "low"
+ */
+function TaskStatistics({total, completed, Pending, high, medium, low}: TaskStatisticsProps){
     return (<section className="border p-5 m-5 rounded-xl">
         <h2>Statistics</h2>
         <div className="flex flex-wrap gap-30">
